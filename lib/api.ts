@@ -24,7 +24,7 @@ export async function fetchNotes(
 }
 
 export async function fetchNoteById(noteId: string): Promise<Note> {
-  const { data } = await axios.get<Note>(`/notes${noteId}`);
+  const { data } = await axios.get<Note>(`/notes/${noteId}`);
   return data;
 }
 
