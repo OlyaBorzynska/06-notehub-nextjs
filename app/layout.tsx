@@ -32,6 +32,7 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
+          <div id="modal-root"></div>
         </TanStackProvider>
       </body>
     </html>

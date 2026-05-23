@@ -1,43 +1,45 @@
-// import { useEffect } from "react";
-// import css from "./Modal.module.css";
-// import { createPortal } from "react-dom";
+"use client";
 
-// interface ModalProps {
-//   onClose: () => void;
-//   children: React.ReactNode;
-// }
+import { useEffect } from "react";
+import css from "./Modal.module.css";
+import { createPortal } from "react-dom";
 
-// export default function Modal({ onClose, children }: ModalProps) {
-//   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
-//     if (event.target === event.currentTarget) {
-//       onClose();
-//     }
-//   };
+interface ModalProps {
+  onClose: () => void;
+  children: React.ReactNode;
+}
 
-//   useEffect(() => {
-//     const escapeClose = (event: KeyboardEvent) => {
-//       if (event.key === "Escape") {
-//         onClose();
-//       }
-//     };
-//     document.addEventListener("keydown", escapeClose);
-//     document.body.style.overflow = "hidden";
+export default function Modal({ onClose, children }: ModalProps) {
+  const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) {
+      onClose();
+    }
+  };
 
-//     return () => {
-//       document.removeEventListener("keydown", escapeClose);
-//       document.body.style.overflow = "";
-//     };
-//   }, [onClose]);
+  useEffect(() => {
+    const escapeClose = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", escapeClose);
+    document.body.style.overflow = "hidden";
 
-//   return createPortal(
-//     <div
-//       onClick={handleBackdropClick}
-//       className={css.backdrop}
-//       role="dialog"
-//       aria-modal="true"
-//     >
-//       <div className={css.modal}>{children}</div>
-//     </div>,
-//     document.getElementById("modal-root") as HTMLDivElement,
-//   );
-// }
+    return () => {
+      document.removeEventListener("keydown", escapeClose);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      onClick={handleBackdropClick}
+      className={css.backdrop}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className={css.modal}>{children}</div>
+    </div>,
+    document.getElementById("modal-root") as HTMLDivElement,
+  );
+}

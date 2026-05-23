@@ -23,6 +23,11 @@ export async function fetchNotes(
   return data;
 }
 
+export async function fetchNoteById(noteId: string): Promise<Note> {
+  const { data } = await axios.get<Note>(`/notes${noteId}`);
+  return data;
+}
+
 export async function createNote(newNote: NewNote): Promise<Note> {
   const { data } = await axios.post<Note>(`/notes`, newNote);
   return data;
